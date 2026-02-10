@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Victoria ❤️</title>
+
+<!-- Decorative Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body,html{
+min-height:100vh;
+background:black;
+cursor:url('https://cur.cursors-4u.net/hearts/hea-1/hea41.cur'), auto;
+overflow-x:hidden;
+overflow-y:auto;
+font-family:'Poppins',sans-serif;
+}
+
+/* INTRO SCREEN */
+#introScreen{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#7f1d1d,#4c0519,#1f0005);
+z-index:50;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+#introScreen h1{
+font-family:'Dancing Script',cursive;
+font-size:clamp(2rem,6vw,3.5rem);
+margin-bottom:30px;
+background:linear-gradient(90deg,#ffffff,#fecaca,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 4s linear infinite;
+}
+
+@keyframes shine{100%{background-position:300%;}}
+
+#openBtn{
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#7f1d1d;
+font-size:1.1rem;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 25px #fecaca;
+transition:0.3s;
+}
+
+#openBtn:hover{transform:scale(1.1);} 
+
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* MAIN CONTENT */
+.overlay{
+position:relative;
+min-height:100vh;
+background:rgba(127,29,29,0.7);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:60px 20px;
+}
+
+.overlay h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(2rem,5vw,3rem);
+margin-bottom:20px;
+background:linear-gradient(90deg,#fca5a5,#ffffff,#fca5a5);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glitter 4s linear infinite;
+}
+
+@keyframes glitter{100%{background-position:300%;}}
+
+.message{
+max-width:800px;
+font-size:clamp(1rem,2.5vw,1.2rem);
+line-height:1.8;
+margin-bottom:30px;
+padding:0 10px;
+}
+
+/* VIDEO */
+video{
+width:90%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 0 30px #7f1d1d;
+margin-bottom:30px;
+}
+
+/* GALLERY */
+.gallery{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery img{
+width:90%;
+max-width:320px;
+height:auto;
+object-fit:contain;
+border-radius:25px;
+border:4px solid #fecaca;
+box-shadow:0 0 40px #7f1d1d;
+transition:0.4s;
+cursor:pointer;
+}
+
+.gallery img:hover{transform:scale(1.05);} 
+
+/* POPUP */
+#galentinePopup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#7f1d1d;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 40px #7f1d1d;
+z-index:60;
+width:90%;
+max-width:400px;
+}
+
+.galBtn{
+margin:10px;
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:#7f1d1d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+#ending{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#7f1d1d,#1f0005);
+z-index:70;
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+#ending h1{
+font-family:'Dancing Script',cursive;
+font-size:clamp(2rem,6vw,3rem);
+}
+
+/* MOBILE OPTIMIZATION */
+@media(max-width:600px){
+.message{font-size:1rem;}
+}
+
+</style>
+</head>
+<body>
+
+<div id="introScreen">
+<canvas id="fireworks"></canvas>
+<h1>Open Your Surprise ❤️✨</h1>
+<button id="openBtn">Enter</button>
+</div>
+
+<div class="overlay">
+
+<h1>Victoria, My Beautiful Princess 👑</h1>
+
+<div class="message">
+You are strong. You are radiant. You are kind beyond words. 
+Your smile lights up every room and your laughter is my favorite sound.
+You deserve happiness, success, peace, and a love that matches your golden heart.
+I am endlessly grateful for your loyalty, your warmth, and your beautiful soul.
+Never ever forget how deeply loved and appreciated you are. ❤️✨
+</div>
+
+<video id="bgVideo" autoplay loop playsinline controls>
+<source src="your-song-video.mp4" type="video/mp4">
+</video>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+</div>
+
+<div id="galentinePopup">
+<h2>Waitttt… one more thing ❤️</h2>
+<p style="margin-top:10px;">Will You Be My Galentine? 💕</p>
+<button class="galBtn" id="yesBtn">YESSS 💖</button>
+<button class="galBtn" id="noBtn">No 😭</button>
+</div>
+
+<div id="ending">
+<h1>I KNEW YOU'D SAY YESSSS 😭💖</h1>
+<p style="margin-top:20px;">I love you forever bestie ❤️✨</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const introScreen=document.getElementById('introScreen');
+const openBtn=document.getElementById('openBtn');
+const popup=document.getElementById('galentinePopup');
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const ending=document.getElementById('ending');
+
+openBtn.addEventListener('click',()=>{
+introScreen.style.display='none';
+setTimeout(()=>{popup.style.display='block';},3000);
+});
+
+noBtn.addEventListener('mouseover',()=>{
+noBtn.style.position='relative';
+noBtn.style.left=Math.random()*100+'px';
+});
+
+yesBtn.addEventListener('click',()=>{
+popup.style.display='none';
+setTimeout(()=>{ending.style.display='flex';},1000);
+});
+
+});
+</script>
+
+</body>
+</html>
